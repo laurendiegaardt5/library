@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="form-box" id="login-btn">
+        <div class="icon">
+            <h2>Library System</h2>
+            <p>Login to continue</p>
+            <select>
+                <option value="student">Student</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+        <input type="email" id="email" name="email" placeholder="Email" required>
+        <input type="password" id="password" name="password" placeholder="Password" required>
+        <div class="sign">
+            <button id="login-btn">Login</button>
+            <a href="forgot.html">Forgot Password?</a>
+        </div>
+    </div>
+    <script type="module" src="auth.js"></script>
+</body>
+</html>

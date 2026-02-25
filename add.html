@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="catalog.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f8;
+      color: #333;
+      padding: 40px;
+    }
+
+    .add-book-container {
+      max-width: 700px;
+      margin: 0 auto;
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 30px 40px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .add-book-container h2 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .add-book-container p {
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    select {
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      transition: border 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+
+    .upload-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .upload-box {
+      border: 2px dashed #ccc;
+      border-radius: 6px;
+      padding: 30px;
+      text-align: center;
+      color: #888;
+      cursor: pointer;
+      transition: border-color 0.3s ease;
+    }
+
+    .upload-box:hover {
+      border-color: #007bff;
+      color: #333;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .cancel-btn {
+      background-color: #ccc;
+      color: #333;
+    }
+
+    .cancel-btn:hover {
+      background-color: #bbb;
+    }
+
+    .save-btn {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .save-btn:hover {
+      background-color: #0056b3;
+    }
+
+
+    @media (max-width: 600px) {
+      .form-row {
+        flex-direction: column;
+      }
+
+      .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+    .inventory {
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.inventory h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  color: #333;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #f9fafb;
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+th {
+  background: #0f172a;
+  color: #fff;
+}
+
+tr:nth-child(even) {
+  background: #f1f1f1;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="add-book-container">
+    <h2>Add New Book</h2>
+    <p>Fill in the details to add a book to your library</p>
+    
+      <div class="form-row">
+        <div class="form-group">
+          <label for="book-title">Book Title</label>
+          <input type="text" id="title" placeholder="Enter book title">
+        </div>
+        <div class="form-group">
+          <label for="author">Author</label>
+          <input type="text" id="author" placeholder="Enter author name">
+        </div>
+        <div class="form-group">
+          <label for="totalCopies">Total Copies</label>
+          <input type="text" id="copies" placeholder="">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="isbn">ISBN</label>
+          <input type="text" id="number" placeholder="Enter ISBN">
+        </div>
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="genre">
+            <option value="Fiction">Fiction</option>
+            <option value="Classic">Classic</option>
+              <option value="Dystopian">Dystopian</option>
+            <option value="Romance">Romance</option>
+          </select>
+        </div>
+      </div>
+      
+      
+      <div class="form-actions">
+        <button type="button" class="cancel-btn">Cancel</button>
+        <button type="submit" id ="addbook"class="save-btn">Save Book</button>
+      </div>
+    </div>
+    <section class="inventory">
+  <h2>📖 Book Inventory</h2>
+  <table>
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Author</th>
+      <th>ISBN</th>
+      <th>Genre</th>
+      <th>Total Copies</th>
+      <th>Available Copies</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody id="table">
+    <!-- JavaScript will populate rows here -->
+  </tbody>
+</table>
+
+    <tbody>
+  </div>
+
+
+ 
+    <script type="module" src="book.js"></script>
+</body>
+
+</html>

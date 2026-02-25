@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Options</title>
+    <link rel="stylesheet" href="catalog.css">
+    
+</head>
+
+<body>
+   <div class="search-bar">
+  <input type="text" id="searchInput" placeholder="Search books, authors, or ISBN...">
+  <button id="searchBtn">Search</button>
+</div>
+
+        <div class="actions">
+            <button id="add-book">Add New Book</button> 
+            <button id="view-categories">View Categories</button>
+            <button id="reports">Reports</button>
+        </div>
+        <div class="recent-books" id="recent-books">
+          
+            <div class="book-grid"     id="bookcontainer">
+               
+                
+               
+                <div class="book">
+                    <div class="book-cover"></div>
+                    <p>Pride and Prejudice</p>
+                    <p>Jane Austen</p>
+                    <p>Romance</p>
+                </div>
+            </div>
+        </div>
+         <script type="module" src="catalog.js"></script>
+</body> 
+
+</html>
